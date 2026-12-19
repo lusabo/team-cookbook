@@ -1,1 +1,66 @@
-Team Cookbook
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar receita · TeamCookBook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f2937;background:#f6f8fb;font:16px/1.45 Inter,Arial,sans-serif}
+header{background:#102039;color:white}main,nav{width:min(1100px,93%);margin:auto}nav,button,footer,h2,.step,.row{display:flex;align-items:center;gap:10px}nav{height:68px;font-size:21px;font-weight:700;letter-spacing:-.6px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}nav svg{width:31px;height:31px;color:#67dcff}
+small{font-size:13px;font-weight:500;letter-spacing:0;border:1px solid #53677f;padding:4px 11px;border-radius:20px;margin-left:auto;color:#d9e8ff}
+h1{font-size:30px;letter-spacing:-1px;margin:0} .row{margin:25px 0 18px;gap:14px}
+.tag{color:#715111;background:#fff3ce;border:1px solid #efd697;font-weight:600;font-size:13px;padding:3px 11px;border-radius:18px}
+form{display:grid;grid-template-columns:1.95fr 1fr;gap:22px;align-items:start}
+section,aside,dialog{background:white;border:1px solid #d2dae4;border-radius:12px;box-shadow:0 2px 4px #182f5107;min-width:0}
+section,aside{padding:22px 24px}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 17px;border-bottom:1px solid #e1e6ec;padding-bottom:15px}h2 svg{color:#0969da}
+label{display:block;font-weight:600;font-size:15px;min-width:0}input,textarea,select{width:100%;font:400 15.5px/1.5 Inter,Arial,sans-serif;color:#202b39;border:1px solid #bdc8d6;border-radius:6px;display:block;margin:6px 0 16px;padding:9px 11px;background:white;box-shadow:inset 0 1px 2px #14294709}
+input,select{height:43px}textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #0969da}input[type=url]{margin-bottom:0;color:#0969da}
+.cols{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+#steps{font:15px/1.65 'Liberation Mono',monospace;background:#f7f9fc}
+.step{position:relative;gap:13px;margin:0 0 20px;font-size:15px;color:#546277}
+.step b{background:#eff3f8;border:1px solid #d8dfe8;width:33px;height:33px;border-radius:50%;display:grid;place-items:center}
+.step:not(:last-child):after{content:'';position:absolute;left:16px;top:33px;height:20px;border-left:1px solid #c5ceda}
+.active{color:#095abe;font-weight:600}.active b{background:#0969da;color:white;border-color:#0969da}
+aside label{border-top:1px solid #e1e6ec;padding-top:18px}
+.note{display:flex;align-items:flex-start;gap:10px;padding:14px;background:#edf6ff;border:1px solid #bbdafe;color:#254565;border-radius:7px;font-size:14px}.note svg{color:#0969da}
+footer{justify-content:flex-end;margin-top:22px}button{font:600 14px Inter,Arial,sans-serif;cursor:pointer;background:#f6f8fa;color:#233142;border:1px solid #ccd3de;border-radius:7px;padding:0 14px;height:41px;justify-content:center}button:hover{filter:brightness(.94)}.primary{background:#16803c;border-color:#126d35;color:white;gap:7px}.primary svg{width:17px}
+dialog{width:min(510px,94%);padding:24px;color:inherit}dialog::backdrop{background:#07183180}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;background:#f4f6fa;padding:14px;font-size:13px}
+@media(max-width:980px){form{grid-template-columns:1fr}main{max-width:740px}aside{margin-bottom:22px}}
+@media(max-width:580px){.cols{display:block}section,aside{padding:16px}nav{font-size:17px}small{font-size:11px}button{padding:0 9px}h1{font-size:26px}#steps{font-size:13px}}
+</style>
+<header><nav><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9l2 2-2 2m4 1h1m5-5 4-1m-4 5 4-1"/></svg>TeamCookBook<small>Demonstração local</small></nav></header>
+<main><div class="row"><h1>Editar receita</h1><span class="tag">Rascunho</span></div>
+<form id="recipe">
+<section><h2><svg viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5zM15 3v5h5M9 12h7M9 16h5"/></svg>Dados da receita</h2>
+<label>Título<input name="titulo" required value="Como criar um ambiente virtual em Python"></label>
+<div class="cols"><label>Categoria<select name="categoria"><option>Desenvolvimento</option><option>Testes</option><option>Infraestrutura</option><option>Dados</option></select></label>
+<label>Pré-requisitos<input name="requisitos" value="Python 3 instalado"></label></div>
+<label>Descrição<input name="descricao" required value="Isolar as dependências de um projeto Python."></label>
+<label>Passo a passo<textarea id="steps" name="passos" rows="5" required># 1. Crie o ambiente na pasta do projeto
+python3 -m venv .venv
+
+# 2. Ative o ambiente no macOS ou Linux
+source .venv/bin/activate</textarea></label>
+<label>Referências<input type="url" pattern="https?://.+" name="referencia" value="https://docs.python.org/pt-br/3/library/venv.html"></label>
+</section>
+<aside><h2><svg viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M5 8v8m14 0V9q0-4-4-4h-4m3-3-3 3 3 3"/></svg>Fluxo de aprovação</h2>
+<div><div class="step active"><b>1</b>Editar receita</div><div class="step"><b>2</b>Validar o arquivo JSON</div><div class="step"><b>3</b>Revisar e aprovar</div><div class="step"><b>4</b>Publicar a nova versão</div></div>
+<label>Motivo da alteração<textarea name="motivo" rows="3" required>Adicionar instruções para quem usa macOS.</textarea></label>
+<div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.4"/></svg>A equipe continuará vendo a versão atual até a aprovação e o merge do Pull Request.</div>
+<footer><button type="reset">Cancelar</button><button class="primary"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg>Enviar para revisão</button></footer>
+</aside></form></main>
+<dialog id="preview"><h2>Simulação de Pull Request</h2><strong id="reason"></strong><p>Confira o arquivo da receita. Esta demonstração roda no seu navegador e não envia dados ao GitHub.</p><pre id="json"></pre><footer><button id="back">Voltar à edição</button><button class="primary" id="download">Baixar JSON</button></footer></dialog>
+<script>
+const form=document.querySelector('form'), modal=document.querySelector('dialog'), output=document.querySelector('pre');
+form.onreset=()=>{if(!confirm('Descartar as alterações e restaurar o exemplo?'))return false};
+form.oninput=e=>e.target.setCustomValidity('');
+form.onsubmit=e=>{
+ e.preventDefault();
+ for(const field of form.querySelectorAll('[required]'))if(!field.value.trim()){field.setCustomValidity('Preencha este campo.');field.reportValidity();return}
+ const {motivo,...data}=Object.fromEntries(new FormData(form));
+ document.querySelector('#reason').textContent=motivo;
+ output.textContent=JSON.stringify(data,null,2);modal.showModal()
+};
+document.querySelector('#back').onclick=()=>modal.close();
+document.querySelector('#download').onclick=()=>{
+ const link=document.createElement('a');link.download='receita.json';link.href=URL.createObjectURL(new Blob([output.textContent],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};
+</script></html>
