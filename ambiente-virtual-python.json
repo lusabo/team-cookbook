@@ -1,8 +1,0 @@
-{
-  "titulo": "Como criar um ambiente virtual em Python",
-  "categoria": "Desenvolvimento",
-  "requisitos": "Python 3 instalado",
-  "descricao": "Isolar as dependências de um projeto Python.",
-  "passos": "No Linux, abra o terminal na pasta do projeto.\npython3 -m venv .venv\nsource .venv/bin/activate",
-  "referencia": "https://docs.python.org/pt-br/3/library/venv.html"
-}
